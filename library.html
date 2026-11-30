@@ -59,25 +59,6 @@
     --teal-soft: rgba(56, 217, 169, .13);
     --amber-soft: rgba(255, 196, 92, .13);
   }
-  .hk-notice {
-    display: flex; align-items: flex-start; gap: 10px;
-    margin: 18px 0 0; padding: 11px 14px;
-    border: 1px solid rgba(201, 130, 10, .28);
-    background: var(--amber-soft);
-    border-radius: 12px;
-    font-size: 12.5px; line-height: 1.7; color: var(--text);
-  }
-  .hk-notice b { color: #b8730a; }
-  :root[data-theme="dark"] .hk-notice b { color: #ffc45c; }
-  .hk-notice .hk-ico { flex: none; margin-top: 2px; color: #c9820a; }
-  .hk-notice p { margin: 0; flex: 1; }
-  .hk-notice button {
-    flex: none; border: 0; background: transparent; color: var(--muted);
-    font-size: 18px; line-height: 1; cursor: pointer; padding: 0;
-    min-width: 34px; min-height: 34px; display: grid; place-items: center;
-  }
-  .hk-notice button:hover { color: var(--text); }
-  .hk-notice[hidden] { display: none; }
   .red-ribbon {
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     margin-top: 18px; padding: 10px 16px;
@@ -140,13 +121,6 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.4 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5L2.5 9.3l6.6-.9 2.9-6Z"/></svg>
       <span>这里是工具与资料库；想先看人物长廊和领域专题，回首页。</span>
       <a href="./index.html">返回新模学习 →</a>
-    </div>
-    <div class="hk-notice" id="hkNotice" role="note">
-      <span class="hk-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-      </span>
-      <p>由于成本问题，服务器设在了香港，有些工具需要<b>开加速器</b>才能用。</p>
-      <button type="button" id="hkClose" aria-label="关闭提示" title="本次关闭">×</button>
     </div>
   </div>
   <section class="hero shell">
