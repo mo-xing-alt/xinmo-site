@@ -1,1 +1,0 @@
-{"id": "20261130-191710-7de0ea", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "ss -tlnp | grep -E ':(7000|18080|443)' ; echo '---'; systemctl is-active frps caddy; echo '---'; sudo tail -n 8 /var/log/frps.log 2>/dev/null || journalctl -u frps -n 8 --no-pager", "ts": 1796037430}
