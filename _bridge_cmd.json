@@ -1,0 +1,1 @@
+{"id": "20261130-191440-2bab41", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "echo bridge-ok; hostname; date -Is; sudo grep -n -A 14 'ai.xinmo.work' /etc/caddy/Caddyfile", "ts": 1796037280}
