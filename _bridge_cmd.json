@@ -1,0 +1,1 @@
+{"id": "20261130-200944-15e426", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "find /var/www/xinmo-site -newermt '2026-11-30 19:30' -type f -printf '%TY-%Tm-%Td %TH:%TM  %s  %p\\n'", "ts": 1796040584}
