@@ -1,0 +1,1 @@
+{"id": "20261130-194202-5c7b12", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "ls -l /tmp/mig; echo ---; tail -5 /tmp/mig/sync.log 2>/dev/null; echo ---; pgrep -fa 'sync.sh|tar cf|rsync' | head -5", "ts": 1796038922}
