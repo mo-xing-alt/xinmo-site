@@ -1,0 +1,1 @@
+{"id": "20261130-194437-1db62e", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "cat /tmp/mig/sync.log; echo ---; ssh -i /tmp/mig/id -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes root@47.104.226.163 'du -sh /srv/migration 2>/dev/null; df -h /srv | tail -1'", "ts": 1796039077}
