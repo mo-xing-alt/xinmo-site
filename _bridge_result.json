@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-183128-72b28b",
- "ts": 1796034700,
- "exit_code": 0,
- "ok": true,
- "output": "UID=0\n== frps.toml ==\nbindPort = 7000\nproxyBindAddr = \"127.0.0.1\"\nallowPorts = [{ start = 18080, end = 18080 }]\nauth.method = \"token\"\nauth.token = \"***\"\n== ls /etc/frp ==\ntotal 12\ndrwxr-xr-x   2 root root 4096 Nov 30 18:28 .\ndrwxr-xr-x 115 root root 4096 Nov 30 18:28 ..\n-rw-r--r--   1 root root  139 Nov 30 18:28 frps.toml\n== frps ==\nactive\nLISTEN 0      4096               *:7000            *:*    users:((\"frps\",pid=166772,fd=3))                         \n== caddy ==\nactive\n12:# 子域 ai.xinmo.work → 本机回环 127.0.0.1:8792\n15:ai.xinmo.work {\n"
-}
