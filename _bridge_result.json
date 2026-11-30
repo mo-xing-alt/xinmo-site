@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-200608-28811c",
- "ts": 1796040420,
- "exit_code": 0,
- "ok": true,
- "output": "library.html HTTP=200 BYTES=15775 SHA=b47e1b63ac4276d1e166c3b8fd2e6fd7bb923648fe55d3945dceaef3b2e77bde\n  HK_HITS=0\n0\nassets/js/app.js HTTP=200 BYTES=17100 SHA=85cc71373319a95443004b5de43b1a46ddbf1bc1f5707a26c45e8ab9a737b545\n  HK_HITS=0\n0\nassets/js/resources.js HTTP=200 BYTES=14250 SHA=054ad9277aa49be5a57573d81aa27543e83e502d22a8b55946a55d29ecffef68\n  HK_HITS=0\n0\n"
-}
