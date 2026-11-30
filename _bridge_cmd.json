@@ -1,0 +1,1 @@
+{"id": "20261130-193301-eb07c7", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "hostname; date -Is; id; uname -a; echo ---; df -h / | tail -1; echo ---; systemctl is-active xinmo-bridge 2>/dev/null", "ts": 1796038381}
