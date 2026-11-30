@@ -2,19 +2,21 @@
  * 新模学习 · 全站 AI 小助手（悬浮窗）
  * ------------------------------------------------------------
  * 用法：在页面 </body> 前加一行（相对路径按页面深度调整）：
- *   <script src="[前缀]assets/js/ai-assistant.js"></script>
+ *   <script src="[前缀]assets/js/ai-assistant.js?v=20261130"></script>
  * 组件自动生成自身 DOM 与样式，无需改动页面其它结构。
  *
  * 可用 window.XM_AI_CONFIG 覆盖配置（须在引入本脚本前设置）：
  *   apiBase   后端地址，默认 https://ai.xinmo.work
  *   greeting  欢迎语
  *   chips     空态快捷提问数组
- * 安全：本文件不含任何 API Key，凭证只在后端。
+ * 安全：本文件不含任何 API Key，凭证只在后端（Caddy 反代后由服务端持有）。
  * ============================================================ */
 (function () {
   "use strict";
   if (window.__xmAIReady) return;
   window.__xmAIReady = true;
+
+  var VERSION = "20261130";
 
   var CFG = Object.assign(
     {
@@ -22,13 +24,8 @@
       greeting: "你好，我是新模学习的 AI 小助手 📚\n可以帮我解答学习问题、整理知识点、润色文字或讲解代码。有什么想了解的？",
       chips: ["帮我总结一个知识点", "解释一道题的思路", "润色这段文字", "写一段示例代码"],
       cssPath: "assets/css/ai-assistant.css",
-      // 维护模式：暂不可用期间给访客显示公告。修好后把 enabled 改成 false 重新部署即可。
-      maintenance: {
-        enabled: true,
-        title: "AI 助手维护中",
-        reason: "因当前服务器位于境外，访问国内大模型服务受网络线路限制，AI 助手暂时无法使用。",
-        plan: "我们计划于 2026 年 12 月中旬更换为大陆线路后恢复服务，敬请期待。",
-      },
+      // 单次请求最长等待（毫秒）。网关单并发，排队 + 生成留足余量
+      timeoutMs: 90000,
     },
     window.XM_AI_CONFIG || {}
   );
@@ -50,7 +47,7 @@
     if (document.querySelector('link[data-xm-ai-css]')) return;
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = PREFIX + CFG.cssPath;
+    link.href = PREFIX + CFG.cssPath + "?v=" + VERSION;
     link.setAttribute("data-xm-ai-css", "1");
     document.head.appendChild(link);
   }
@@ -96,9 +93,7 @@
     panel.innerHTML =
       '<div class="xm-ai-head">' +
       '<div class="xm-ai-logo">' + ICON_STAR + "</div>" +
-      '<div class="xm-ai-title"><b>新模 AI 助手</b><small>' +
-      (CFG.maintenance && CFG.maintenance.enabled ? "维护中 · 暂不可用" : "学以报国 · 技以利民") +
-      "</small></div>" +
+      '<div class="xm-ai-title"><b>新模 AI 助手</b><small>学以报国 · 技以利民</small></div>' +
       '<button class="xm-ai-close" type="button" aria-label="关闭">×</button>' +
       "</div>" +
       '<div class="xm-ai-body"></div>' +
@@ -108,8 +103,6 @@
       '<button class="xm-ai-send" type="submit" aria-label="发送">' + ICON_SEND + "</button>" +
       "</form>" +
       '<div class="xm-ai-bar">' +
-      '<label class="xm-ai-think-toggle" title="开启后 AI 会先思考再回答，速度较慢但推理更充分">' +
-      '<input type="checkbox" id="xm-ai-think"><span>深度思考</span></label>' +
       '<span class="xm-ai-hint">AI 回答仅供参考</span>' +
       "</div>" +
       "</div>";
@@ -135,29 +128,7 @@
     root.appendChild(panel);
     document.body.appendChild(root);
 
-    if (CFG.maintenance && CFG.maintenance.enabled) {
-      input.disabled = true;
-      sendBtn.disabled = true;
-      input.placeholder = "维护中，暂不可发送消息";
-      panel.querySelector(".xm-ai-think-toggle").style.display = "none";
-      showMaintenance();
-    } else {
-      showEmpty();
-    }
-  }
-
-  function showMaintenance() {
-    var m = CFG.maintenance;
-    emptyEl = document.createElement("div");
-    emptyEl.className = "xm-ai-maint";
-    emptyEl.innerHTML =
-      '<div class="xm-ai-maint-ico">' + ICON_STAR + "</div>" +
-      '<div class="xm-ai-maint-badge">系统维护中</div>' +
-      "<h3>" + esc(m.title || "AI 助手维护中") + "</h3>" +
-      "<p>" + esc(m.reason || "") + "</p>" +
-      '<div class="xm-ai-maint-plan">' + esc(m.plan || "") + "</div>" +
-      '<p class="xm-ai-maint-thanks">给您带来不便，敬请谅解。<br/>其余工具与资源均可正常使用。</p>';
-    body.appendChild(emptyEl);
+    showEmpty();
   }
 
   function showEmpty() {
@@ -202,49 +173,32 @@
     scrollBottom();
   }
 
-  // 返回一个控制器，供流式写入
+  // 返回一个控制器，供写入回答
   function addAssistantShell() {
     var wrap = document.createElement("div");
     wrap.className = "xm-ai-msg ai";
     wrap.innerHTML =
       '<div class="xm-ai-who">AI 助手</div>' +
-      '<details class="xm-ai-think live" style="display:none">' +
-      "<summary>思考过程</summary><div class=\"xm-ai-think-text\"></div></details>" +
       '<div class="xm-ai-bubble"><span class="xm-ai-wait"><span class="xm-ai-dots"><span></span><span></span><span></span></span> 正在连接 AI…</span></div>';
     body.appendChild(wrap);
-    var thinkBox = wrap.querySelector(".xm-ai-think");
-    var thinkText = wrap.querySelector(".xm-ai-think-text");
     var bubble = wrap.querySelector(".xm-ai-bubble");
-    var reasoning = "";
     var answer = "";
-    var bubbleReady = false;
 
     return {
-      reasoning: function (t) {
-        reasoning += t;
-        thinkBox.style.display = "";
-        thinkText.textContent = reasoning;
-        thinkBox.classList.add("live");
-        scrollBottom();
+      status: function (t) {
+        if (!answer) bubble.innerHTML =
+          '<span class="xm-ai-wait">' + esc(t) + "</span>";
       },
       content: function (t) {
-        if (!bubbleReady) {
-          bubble.textContent = "";
-          bubble.classList.add("xm-ai-caret");
-          bubbleReady = true;
-        }
-        answer += t;
+        answer = t;
         bubble.textContent = answer;
-        thinkBox.classList.remove("live");
         scrollBottom();
       },
       finish: function () {
-        bubble.classList.remove("xm-ai-caret");
         if (!answer) bubble.textContent = "（无回复内容）";
         scrollBottom();
       },
       fail: function (msg) {
-        bubble.classList.remove("xm-ai-caret");
         bubble.textContent = "⚠️ " + msg;
         scrollBottom();
       },
@@ -254,11 +208,21 @@
 
   function onSubmit(e) {
     e.preventDefault();
-    if (CFG.maintenance && CFG.maintenance.enabled) return;
     if (busy) return;
     var text = input.value.trim();
     if (!text) return;
     send(text);
+  }
+
+  // 后端状态码 → 给访客看的话术
+  function failText(status, data) {
+    var code = (data && data.error) || "";
+    if (status === 401) return "AI 服务未授权，请联系站长";
+    if (status === 403) return "当前来源不允许访问 AI 服务";
+    if (status === 429 || code === "rate_limited") return "提问太快了，等一分钟再试";
+    if (status === 503 || code === "busy" || code === "queue_timeout") return "现在用的人有点多，稍后再试";
+    if (status === 502) return "AI 服务暂时不可用，稍后再试";
+    return "服务返回 " + status;
   }
 
   function send(text) {
@@ -272,73 +236,48 @@
     var shell = addAssistantShell();
 
     var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, 45000);
+    var timer = setTimeout(function () { controller.abort(); }, CFG.timeoutMs);
 
-    var thinkOn = !!(panel.querySelector("#xm-ai-think") || {}).checked;
-    fetch(CFG.apiBase.replace(/\/$/, "") + "/api/chat", {
+    function done() {
+      clearTimeout(timer);
+      busy = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+
+    fetch(CFG.apiBase.replace(/\/$/, "") + "/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(), thinking: thinkOn }),
+      body: JSON.stringify({ messages: history.slice(-20), stream: false }),
       signal: controller.signal,
     })
       .then(function (resp) {
-        if (!resp.ok) throw new Error("服务返回 " + resp.status);
-        if (!resp.body) throw new Error("浏览器不支持流式读取");
-        return resp.body.getReader();
+        return resp.text().then(function (raw) {
+          var data = null;
+          try { data = JSON.parse(raw); } catch (_) { data = null; }
+          if (!resp.ok) throw new Error(failText(resp.status, data));
+          if (!data || typeof data.reply !== "string") throw new Error("服务返回格式异常");
+          return data.reply;
+        });
       })
-      .then(function (reader) {
-        var decoder = new TextDecoder("utf-8");
-        var buf = "";
-        function pump() {
-          return reader.read().then(function (result) {
-            if (result.done) { finishUp(); return; }
-            buf += decoder.decode(result.value, { stream: true });
-            var idx;
-            while ((idx = buf.indexOf("\n\n")) >= 0) {
-              var block = buf.slice(0, idx);
-              buf = buf.slice(idx + 2);
-              var line = block.trim();
-              if (line.indexOf("data: ") !== 0) continue;
-              var payload = line.slice(6).trim();
-              if (payload === "[DONE]") { finishUp(); return; }
-              var obj;
-              try { obj = JSON.parse(payload); } catch (_) { continue; }
-              if (obj.type === "reasoning" && obj.text) shell.reasoning(obj.text);
-              else if (obj.type === "content" && obj.text) shell.content(obj.text);
-              else if (obj.type === "done") {
-                // 服务端明确结束：立即收尾，并取消后续读取，避免连接未断时干等超时
-                finishUp();
-                try { reader.cancel(); } catch (_) {}
-                return;
-              }
-              else if (obj.type === "error") {
-                shell.fail((obj.error || "请求失败") + (obj.detail ? "：" + obj.detail : ""));
-                finishUp(true);
-                return;
-              }
-            }
-            return pump();
-          });
+      .then(function (reply) {
+        var text = (reply || "").trim();
+        if (!text) {
+          shell.fail("这次没有生成内容，换个问法再试试");
+        } else {
+          shell.content(text);
+          shell.finish();
+          history.push({ role: "assistant", content: text });
         }
-        function finishUp(failed) {
-          clearTimeout(timer);
-          if (!failed) {
-            shell.finish();
-            history.push({ role: "assistant", content: shell.getAnswer() });
-            if (history.length > 20) history = history.slice(-20);
-          }
-          busy = false;
-          sendBtn.disabled = false;
-          input.focus();
-        }
-        return pump();
+        if (history.length > 20) history = history.slice(-20);
+        done();
       })
       .catch(function (err) {
-        clearTimeout(timer);
-        var msg = err.name === "AbortError" ? "请求超时，请重试" : "连接失败：" + (err.message || err);
+        var msg = err && err.name === "AbortError"
+          ? "请求超时，稍后再试"
+          : (err && err.message ? err.message : "网络异常，请稍后再试");
         shell.fail(msg);
-        busy = false;
-        sendBtn.disabled = false;
+        done();
       });
   }
 
