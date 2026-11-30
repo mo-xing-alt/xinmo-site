@@ -1,1 +1,0 @@
-{"id": "20261130-192642-eaa67c", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "curl -s --max-time 8 ifconfig.me; echo; ip -4 addr show scope global | grep inet; echo '--- uptime'; uptime", "ts": 1796038002}
