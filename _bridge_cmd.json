@@ -1,0 +1,1 @@
+{"id": "20261130-193823-13374d", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "mkdir -p /tmp/mig && chmod 700 /tmp/mig\n[ -f /tmp/mig/id ] || ssh-keygen -t ed25519 -N '' -f /tmp/mig/id -q -C hk2qd-migration\ncat /tmp/mig/id.pub", "ts": 1796038703}
