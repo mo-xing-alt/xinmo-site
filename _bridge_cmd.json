@@ -1,0 +1,1 @@
+{"id": "20261130-201837-46e242", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "sha256sum /usr/local/bin/frps; stat -c%s /usr/local/bin/frps", "ts": 1796041117}
