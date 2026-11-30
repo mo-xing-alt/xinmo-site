@@ -1,0 +1,7 @@
+{
+ "job_id": "20261130-190048-d13546",
+ "ts": 1796036460,
+ "exit_code": 0,
+ "ok": true,
+ "output": "VPS_SHA=0910750f799ebd4f6607abc291ecb0e4e819fabb30ef5ac421c91d812a546062\nVPS_BYTES=265846\nONLINE_SHA=0910750f799ebd4f6607abc291ecb0e4e819fabb30ef5ac421c91d812a546062\nONLINE_BYTES=265846\nONLINE_HEAD=window.PMV_VAULT = {\n  \"format\": \"pmv\",\n"
+}
