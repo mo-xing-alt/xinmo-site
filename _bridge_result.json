@@ -1,0 +1,7 @@
+{
+ "job_id": "20261130-193956-f715d0",
+ "ts": 1796038807,
+ "exit_code": 0,
+ "ok": true,
+ "output": "SYNTAX_OK\n884 /tmp/mig/sync.sh\n"
+}
