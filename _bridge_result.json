@@ -1,0 +1,7 @@
+{
+ "job_id": "20261130-192642-eaa67c",
+ "ts": 1796038015,
+ "exit_code": 0,
+ "ok": true,
+ "output": "47.79.16.152\n    inet 172.17.0.127/18 metric 100 brd 172.17.63.255 scope global dynamic eth0\n--- uptime\n 19:26:55 up 19 days,  6:37,  0 user,  load average: 0.00, 0.00, 0.00\n"
+}
