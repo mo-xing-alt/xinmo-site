@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-191440-2bab41",
- "ts": 1796037295,
- "exit_code": 0,
- "ok": true,
- "output": "bridge-ok\niZj6ca25kk8i9p55qv6fcxZ\n2026-11-30T19:14:55+08:00\n12:# 子域 ai.xinmo.work → 本机回环 127.0.0.1:8792\n13-# 后端只绑 127.0.0.1，公网只走 Caddy 的 443（自动签发 / 续期证书）。\n14-\n15:ai.xinmo.work {\n16-    encode gzip\n17-\n18-    # SSE 流式必须关闭缓冲，否则思考/回复会被攒成一坨最后才吐出\n19-    reverse_proxy 127.0.0.1:18080 {\n20-        header_up X-Real-IP {remote_host}\n21-        header_up X-Forwarded-For {remote_host}\n22-        header_up X-Forwarded-Proto {scheme}\n23-        flush_interval -1\n24-    }\n25-\n26-    log {\n27-        output stderr\n28-        level INFO\n29-    }\n"
-}
