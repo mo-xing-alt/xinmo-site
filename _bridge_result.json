@@ -1,0 +1,7 @@
+{
+ "job_id": "20261130-200306-dea735",
+ "ts": 1796040202,
+ "exit_code": 0,
+ "ok": true,
+ "output": "-rw-r--r-- 1 root root 17100 Nov 30 20:03 app.js\n-rw-r--r-- 1 root root 15775 Nov 30 20:03 library.html\n-rw-r--r-- 1 root root 14250 Nov 30 20:03 resources.js\nLOCAL\nb47e1b63ac4276d1e166c3b8fd2e6fd7bb923648fe55d3945dceaef3b2e77bde  library.html\n85cc71373319a95443004b5de43b1a46ddbf1bc1f5707a26c45e8ab9a737b545  app.js\n054ad9277aa49be5a57573d81aa27543e83e502d22a8b55946a55d29ecffef68  resources.js\nVPS\nb47e1b63ac4276d1e166c3b8fd2e6fd7bb923648fe55d3945dceaef3b2e77bde  /var/www/xinmo-site/library.html\n85cc71373319a95443004b5de43b1a46ddbf1bc1f5707a26c45e8ab9a737b545  /var/www/xinmo-site/assets/js/app.js\n054ad9277aa49be5a57573d81aa27543e83e502d22a8b55946a55d29ecffef68  /var/www/xinmo-site/assets/js/resources.js\nREMOTE_HK_HITS\n/var/www/xinmo-site/library.html:0\n/var/www/xinmo-site/assets/js/app.js:0\n/var/www/xinmo-site/assets/js/resources.js:0\n"
+}
