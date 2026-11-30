@@ -1,1 +1,0 @@
-{"id": "20261130-195843-a5ac50", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "rm -rf /tmp/mig; echo CLEANED; ls -d /tmp/mig 2>/dev/null || echo GONE; find /var/www/xinmo-site -newermt '2026-11-30 19:30' -type f | wc -l", "ts": 1796039923}
