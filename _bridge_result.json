@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-193301-eb07c7",
- "ts": 1796038391,
- "exit_code": 0,
- "ok": true,
- "output": "iZj6ca25kk8i9p55qv6fcxZ\n2026-11-30T19:33:11+08:00\nuid=0(root) gid=0(root) groups=0(root)\nLinux iZj6ca25kk8i9p55qv6fcxZ 6.8.0-63-generic #66-Ubuntu SMP PREEMPT_DYNAMIC Fri Jun 13 20:25:30 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux\n---\n/dev/vda3        30G  4.6G   24G  17% /\n---\nactive\n"
-}
