@@ -1,0 +1,1 @@
+{"id": "20261130-194929-cafcb6", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "cat /tmp/mig/pack.log 2>/dev/null; echo ---; ls -l /tmp/mig/hk-critical.tar.gz 2>/dev/null; pgrep -fa 'upload.py|tar czf' | head -3", "ts": 1796039369}
