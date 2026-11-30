@@ -1,0 +1,7 @@
+{
+ "job_id": "20261130-194202-5c7b12",
+ "ts": 1796038935,
+ "exit_code": 0,
+ "ok": true,
+ "output": "total 12\n-rw------- 1 root root 411 Nov 30 19:38 id\n-rw-r--r-- 1 root root  97 Nov 30 19:38 id.pub\n-rw-r--r-- 1 root root 884 Nov 30 19:40 sync.sh\n---\n---\n167666 bash -c ls -l /tmp/mig; echo ---; tail -5 /tmp/mig/sync.log 2>/dev/null; echo ---; pgrep -fa 'sync.sh|tar cf|rsync' | head -5\n"
+}
