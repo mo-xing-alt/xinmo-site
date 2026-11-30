@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-200944-15e426",
- "ts": 1796040606,
- "exit_code": 0,
- "ok": true,
- "output": "2026-11-30 20:03  15775  /var/www/xinmo-site/library.html\n2026-11-30 20:03  17100  /var/www/xinmo-site/assets/js/app.js\n2026-11-30 20:03  14250  /var/www/xinmo-site/assets/js/resources.js\n"
-}
