@@ -1,0 +1,1 @@
+{"id": "20261130-183756-c95ce6", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "#!/bin/bash\necho '== listen 7000/18080 =='\nss -tlnp | grep -E ':(7000|18080)'\necho '== frps log tail =='\njournalctl -u frps -n 8 --no-pager 2>&1 | tail -8\necho '== caddy log tail =='\njournalctl -u caddy -n 6 --no-pager 2>&1 | tail -6\n", "ts": 1796035076}
