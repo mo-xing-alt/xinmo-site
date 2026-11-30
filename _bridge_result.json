@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-194337-15b313",
- "ts": 1796039052,
- "exit_code": 0,
- "ok": true,
- "output": "LAUNCHED\n-rw-r--r-- 1 root root 35 Nov 30 19:43 /tmp/mig/sync.log\n"
-}
