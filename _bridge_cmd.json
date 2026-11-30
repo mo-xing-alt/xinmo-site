@@ -1,1 +1,0 @@
-{"id": "20261130-200020-25135c", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "cd /tmp/mig && setsid nohup bash -c 'bash /tmp/mig/pack_big.sh && python3 /tmp/mig/upbig.py' > /tmp/mig/big.log 2>&1 < /dev/null & echo GO", "ts": 1796040020}
