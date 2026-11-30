@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-190036-6bc604",
- "ts": 1796036445,
- "exit_code": 0,
- "ok": true,
- "output": "API 记录字节: 265846\n下载字节: 265846\n\"generatedAt\": \"2026-11-30T19:00:24+08:00\"\n-rw-r--r-- 1 root root 265846 Nov 30 19:00 /var/www/xinmo-site/vault-data.js\n---- 站外自检（只看信封头，不打印密文）----\n\"generatedAt\": \"2026-11-30T19:00:24+08:00\"\n"
-}
