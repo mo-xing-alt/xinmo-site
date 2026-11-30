@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-193924-1e7724",
- "ts": 1796038782,
- "exit_code": 0,
- "ok": true,
- "output": "bash: line 17: warning: here-document at line 2 delimited by end-of-file (wanted `\"'EOS'\"')\n"
-}
