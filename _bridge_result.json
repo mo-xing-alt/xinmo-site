@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-193823-13374d",
- "ts": 1796038714,
- "exit_code": 0,
- "ok": true,
- "output": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILtI1523W5lmDrebmt42nFcl3LpJONfWep1pNozDyMGx hk2qd-migration\n"
-}
