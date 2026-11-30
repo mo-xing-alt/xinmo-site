@@ -1,0 +1,1 @@
+{"id": "20261130-192741-14ed53", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "curl -fsSL 'https://raw.githubusercontent.com/mo-xing-alt/xinmo-site/main/assets/js/ai-assistant.js' | sha256sum; curl -fsSL 'https://raw.githubusercontent.com/mo-xing-alt/xinmo-site/main/index.html' | grep -c 'v=20261130'", "ts": 1796038061}
