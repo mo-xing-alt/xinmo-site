@@ -1,1 +1,0 @@
-{"id": "20261130-200914-1f7844", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "rm -rf /tmp/mig; ls -d /tmp/mig 2>/dev/null || echo GONE; find /var/www/xinmo-site -newermt '2026-11-30 19:30' -type f | wc -l; systemctl is-active caddy frps xinmo-bridge | tr '\\n' ' '", "ts": 1796040554}
