@@ -1,1 +1,0 @@
-{"id": "20261130-201455-d23e08", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "caddy version; echo ---; /usr/local/bin/frps -v; echo ---; caddy list-modules 2>/dev/null | wc -l; echo ---; systemctl cat caddy | head -20; echo ---; cat /etc/os-release | head -3", "ts": 1796040895}
