@@ -1,1 +1,0 @@
-{"id": "20261130-194239-d657fb", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "cd /tmp/mig && setsid nohup bash /tmp/mig/sync.sh > /tmp/mig/nohup.log 2>&1 < /dev/null & echo LAUNCHED; sleep 1; ls -l /tmp/mig/sync.log 2>/dev/null || echo NOLOG", "ts": 1796038959}
