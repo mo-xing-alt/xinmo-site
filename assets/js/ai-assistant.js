@@ -273,9 +273,10 @@
         done();
       })
       .catch(function (err) {
-        var msg = err && err.name === "AbortError"
-          ? "请求超时，稍后再试"
-          : (err && err.message ? err.message : "网络异常，请稍后再试");
+        var msg;
+        if (err && err.name === "AbortError") msg = "请求超时，稍后再试";
+        else if (err && /fetch|network|load failed/i.test(err.message || "")) msg = "网络连接失败，请稍后再试";
+        else msg = (err && err.message) || "网络异常，请稍后再试";
         shell.fail(msg);
         done();
       });
