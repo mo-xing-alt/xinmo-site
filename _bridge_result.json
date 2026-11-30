@@ -1,7 +1,0 @@
-{
- "job_id": "20261130-183353-78c804",
- "ts": 1796034865,
- "exit_code": 0,
- "ok": true,
- "output": "token_len=48\nCADDY: patched 8792 -> 18080\n12:# 子域 ai.xinmo.work → 本机回环 127.0.0.1:8792\n13-# 后端只绑 127.0.0.1，公网只走 Caddy 的 443（自动签发 / 续期证书）。\n14-\n15:ai.xinmo.work {\n16-    encode gzip\n17-\n18-    # SSE 流式必须关闭缓冲，否则思考/回复会被攒成一坨最后才吐出\n19-    reverse_proxy 127.0.0.1:18080 {\n20-        header_up X-Real-IP {remote_host}\n21-        header_up X-Forwarded-For {remote_host}\n{\"level\":\"info\",\"ts\":1796034863.3939,\"logger\":\"tls.cache.maintenance\",\"msg\":\"started background certificate maintenance\",\"cache\":\"0x388f171ddb80\"}\n{\"level\":\"info\",\"ts\":1796034863.3950946,\"logger\":\"http\",\"msg\":\"servers shutting down with eternal grace period\"}\n{\"level\":\"info\",\"ts\":1796034863.3952687,\"logger\":\"tls.cache.maintenance\",\"msg\":\"stopped background certificate maintenance\",\"cache\":\"0x388f171ddb80\"}\nValid configuration\n--- active ---\nactive\nactive\nLISTEN 0      4096               *:7000            *:*    users:((\"frps\",pid=167112,fd=3))                         \n"
-}
