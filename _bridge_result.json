@@ -1,0 +1,7 @@
+{
+ "job_id": "20261130-192524-95c47c",
+ "ts": 1796037953,
+ "exit_code": 0,
+ "ok": true,
+ "output": "copied=36 failed=0\neb2be70b6f63b00649457308a52d76f90e3ec0a02bedf92441aa29c96b979137  /var/www/xinmo-site/assets/js/ai-assistant.js\n1\n"
+}
