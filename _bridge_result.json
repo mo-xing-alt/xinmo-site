@@ -1,0 +1,7 @@
+{
+ "job_id": "20261130-194437-1db62e",
+ "ts": 1796039222,
+ "exit_code": 255,
+ "ok": false,
+ "output": "== START 2026-11-30T19:43:55+08:00\nmanifest_lines=198\nssh: connect to host 47.104.226.163 port 22: Connection timed out\r\nNO_SSH\n---\nssh: connect to host 47.104.226.163 port 22: Connection timed out\r\n"
+}
