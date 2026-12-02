@@ -1,7 +1,7 @@
 {
- "job_id": "20261202-200309-9adad7",
- "ts": 1796213001,
+ "job_id": "20261202-202720-5d9a45",
+ "ts": 1796214475,
  "exit_code": 0,
  "ok": true,
- "output": "API 记录字节: 334342\n下载字节: 334342\n\"generatedAt\": \"2026-12-02T20:02:45+08:00\"\n-rw-r--r-- 1 root root 334342 Dec  2 20:03 /var/www/xinmo-site/vault-data.js\nVPS_SHA256: 1e4fd7f5b69dae57a13f514f6acbe7986b3502f295e56f6bcd6de2d8dee4f70d\n---- 站外自检（只看信封头，不打印密文）----\ncurl: (6) Could not resolve host: xinmo.work\n"
+ "output": "API 记录字节: 338314\n下载字节: 338314\n\"generatedAt\": \"2026-12-02T20:26:53+08:00\"\n-rw-r--r-- 1 root root 338314 Dec  2 20:27 /var/www/xinmo-site/vault-data.js\nVPS_SHA256: a90cb3a7ceb74c18990b84ba53d7bb5d67375bb7760dc699873ef31f7ff8f5de\n---- 站外自检（只看信封头，不打印密文）----\ncurl: (6) Could not resolve host: xinmo.work\n"
 }
