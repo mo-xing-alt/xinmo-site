@@ -1,0 +1,7 @@
+{
+ "job_id": "20261203-165457-b8ef07",
+ "ts": 1796288112,
+ "exit_code": 0,
+ "ok": true,
+ "output": "===RISKGUARD_UNIT===\n[Unit]\nDescription=RiskGuard 风控控制台\nAfter=network.target\n\n[Service]\nType=simple\nUser=riskguard\nGroup=riskguard\nWorkingDirectory=/opt/riskguard/riskguard-backend\nEnvironmentFile=/opt/riskguard/riskguard.env\nExecStart=/usr/bin/python3 /opt/riskguard/riskguard-backend/server.py\nRestart=on-failure\nRestartSec=5\nMemoryMax=512M\nNoNewPrivileges=true\n\n[Install]\nWantedBy=multi-user.target\n===RISKGUARD_FILES===\ntotal 20\ndrwxr-xr-x 4 riskguard riskguard 4096 Nov 11 19:18 .\ndrwxr-xr-x 6 root      root      4096 Nov 20 11:10 ..\ndrwxr-xr-x 2 riskguard riskguard 4096 Dec  3 15:56 data\ndrwxr-xr-x 5 riskguard riskguard 4096 Nov 11 10:55 riskguard-backend\n-rw------- 1 riskguard riskguard  179 Nov 11 17:35 riskguard.env\n"
+}
