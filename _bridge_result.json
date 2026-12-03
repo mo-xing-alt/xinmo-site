@@ -1,0 +1,7 @@
+{
+ "job_id": "20261203-200644-cbfbfb",
+ "ts": 1796299616,
+ "exit_code": 0,
+ "ok": true,
+ "output": "API 记录字节: 369410\n下载字节: 369410\n\"generatedAt\": \"2026-12-03T20:06:19+08:00\"\n-rw-r--r-- 1 root root 369410 Dec  3 20:06 /var/www/xinmo-site/vault-data.js\nVPS_SHA256: 65e70ee595e3a2b62773136c2e1dcb49e5cc7e4db246a4c8f113e5dcd6744d7c\n---- 站外自检（只看信封头，不打印密文）----\ncurl: (6) Could not resolve host: xinmo.work\n"
+}
