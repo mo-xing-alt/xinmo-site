@@ -1,1 +1,0 @@
-{"id": "20261203-170251-1d2402", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "rm -f /var/www/xinmo-site/_mig_e2ae832bafba6cedeb871889.bin /tmp/hk_opt.tar.gz && echo HK_CLEAN_OK", "ts": 1796288571}
