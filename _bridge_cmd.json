@@ -1,1 +1,0 @@
-{"id": "20261203-165609-d10b5d", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "echo ===HK_OPT=== && ls -la /opt && echo ===HK_UNITS=== && ls -1 /etc/systemd/system/*.service 2>/dev/null && echo ===HK_ALL_PORTS=== && ss -tlnp", "ts": 1796288169}
