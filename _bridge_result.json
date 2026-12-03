@@ -1,0 +1,7 @@
+{
+ "job_id": "20261203-170934-264740",
+ "ts": 1796288999,
+ "exit_code": 0,
+ "ok": true,
+ "output": "tar: Removing leading `/' from member names\ntar: Removing leading `/' from hard link targets\nTOTAL_BYTES=2060944\nPART_COUNT=8\n"
+}
