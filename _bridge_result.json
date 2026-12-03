@@ -1,0 +1,7 @@
+{
+ "job_id": "20261203-163931-e900a8",
+ "ts": 1796287187,
+ "exit_code": 0,
+ "ok": true,
+ "output": "=== HK_HOST ===\niZj6ca25kk8i9p55qv6fcxZ\n47.79.16.152\n=== HK_DIRS ===\nEXISTS /var/www/xinmo-site items=214 size=407M\nEXISTS /etc/caddy items=7 size=28K\nEXISTS /etc/frp items=3 size=12K\nEXISTS /srv items=1 size=4.0K\nEXISTS /opt/xinmo-bridge items=2 size=12K\nEXISTS /opt/riskguard items=52 size=13M\n=== HK_SERVICES ===\n  caddy.service               loaded active running Caddy\n  frps.service                loaded active running frps\n  riskguard.service           loaded active running RiskGuard 风控控制台\n  xinmo-bridge.service        loaded active running xinmo.work remote command bridge\n=== HK_PORTS ===\nLISTEN 0      5          127.0.0.1:8792      0.0.0.0:*    users:((\"python3\",pid=175614,fd=3))                      \nLISTEN 0      4096               *:80              *:*    users:((\"caddy\",pid=13403,fd=10))                        \nLISTEN 0      4096               *:443             *:*    users:((\"caddy\",pid=13403,fd=6))                         \nLISTEN 0      4096               *:7000            *:*    users:((\"frps\",pid=167112,fd=3))                         \n=== HK_DNS_CHECK ===\nxinmo.work => NONE\nai.xinmo.work => NONE\nstage.xinmo.work => NONE\nrg.xinmo.work => NONE\n"
+}
