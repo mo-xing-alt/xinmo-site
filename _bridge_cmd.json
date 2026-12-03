@@ -1,0 +1,1 @@
+{"id": "20261203-165457-b8ef07", "token": "r1ujjQBjnj2nzf9nYBoHLtUxkcrZPfVx", "script": "echo ===RISKGUARD_UNIT=== && cat /etc/systemd/system/riskguard.service && echo ===RISKGUARD_FILES=== && ls -la /opt/riskguard", "ts": 1796288097}
