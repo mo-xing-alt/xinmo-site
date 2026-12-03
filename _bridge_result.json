@@ -1,7 +1,0 @@
-{
- "job_id": "20261203-163654-d338bb",
- "ts": 1796287031,
- "exit_code": 2,
- "ok": false,
- "output": "bash: -c: line 2: syntax error: unexpected end of file\n"
-}
