@@ -1,3 +1,19 @@
 User-agent: *
-Disallow: /
+# 内容页默认放行（index / certificates / library / files / credits / modules / resources）
+# 只显式挡住私人页与后台页。此前为 Disallow: / 全站禁抓，sitemap 形同虚设。
+
+Disallow: /admin.html
+Disallow: /owner.html
+Disallow: /me.html
+Disallow: /my-memory.html
+Disallow: /memory.html
+Disallow: /network.html
+Disallow: /profile.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /upload.html
+Disallow: /search.html
+Disallow: /404.html
+Disallow: /api/
+
 Sitemap: https://xinmo.work/sitemap.xml
