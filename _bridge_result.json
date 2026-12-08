@@ -1,7 +1,0 @@
-{
- "job_id": "20261207-183026-d863c4",
- "ts": 1796639439,
- "exit_code": 0,
- "ok": true,
- "output": "API 记录字节: 445690\n下载字节: 445690\n\"generatedAt\": \"2026-12-07T18:29:58+08:00\"\n-rw-r--r-- 1 root root 445690 Dec  7 18:30 /var/www/xinmo-site/vault-data.js\nVPS_SHA256: eebc8f8c914ac4f2d82e4d911ac5c7d68d3a3bb1adf70daec621625115b5c86b\n---- 站外自检（只看信封头，不打印密文）----\ncurl: (6) Could not resolve host: xinmo.work\n"
-}
